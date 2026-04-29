@@ -1,0 +1,9 @@
+profile: default
+adapters:
+  - codex
+  - claude
+  - cursor
+mode: merge
+backup: false
+post_check: true
+

@@ -1,0 +1,16 @@
+version: 1
+tools:
+  - id: agent-browser
+    name: agent-browser
+    category: browser-automation-cli
+    adapter: cli
+    access_level: high-impact
+    risk_level: high
+    default_enabled: false
+    requires_confirmation: true
+    read_only_supported: true
+    allowed_scopes: ["local browser automation", "page navigation", "DOM snapshotting", "screenshots", "PDF export", "network inspection", "task-authorized form interaction"]
+    denied_scopes: ["MCP integration", "automatic background registration", "repository-committed auth state", "unapproved external account actions"]
+    common_commands: ["agent-browser open <url>", "agent-browser snapshot -i", "agent-browser click <selector-or-ref>", "agent-browser fill <selector-or-ref> <text>", "agent-browser screenshot [path]"]
+    verification_commands: ["agent-browser --version", "agent-browser install --help", "agent-browser open https://example.com", "agent-browser close"]
+    notes: "CLI-only. Do not configure or expose agent-browser through MCP in this harness."

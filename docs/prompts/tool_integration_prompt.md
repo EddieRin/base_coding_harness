@@ -1,0 +1,3 @@
+# Tool Integration Prompt
+
+Integrate only the tools explicitly authorized by the user. Read `AGENTS.md`, `.harness/tools/allowed_tools.md`, `.harness/tools/tool_policy.md`, and `.harness/tools/tool_usage_protocol.md` first. If the authorized tool list is empty, do not add any concrete tools, tool configs, MCP settings, hooks, commands, or adapter defaults. When tools are authorized, update `allowed_tools.md`, `tool_registry.yaml`, and the risk matrix together, preserve any interface restrictions such as CLI-only usage, keep adapter references centralized, run `python scripts/check_harness.py`, and do not write the current integration process into `.harness/memory/`.

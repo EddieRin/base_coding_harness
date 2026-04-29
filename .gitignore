@@ -1,0 +1,7 @@
+# >>> coding-harness ignores >>>
+.harness/archive/
+.harness/runs/*/tmp/
+.harness/runs/*/.cache/
+*.bak-*
+# <<< coding-harness ignores <<<
+

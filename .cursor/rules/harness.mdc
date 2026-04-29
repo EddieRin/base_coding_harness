@@ -1,0 +1,4 @@
+# Harness Rule
+
+Use `AGENTS.md` as the canonical entry point. Follow `../.harness/protocol.md` for the shared contract and `../.harness/tools/allowed_tools.md` for tool authorization. Cursor-specific rules must remain a thin adapter over the shared harness.
+

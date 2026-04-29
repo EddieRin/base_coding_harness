@@ -1,0 +1,10 @@
+run_root: .harness/runs
+archive_root: .harness/archive
+default_profile: default
+default_adapters:
+  - codex
+  - claude
+  - cursor
+tool_allowlist_file: .harness/tools/allowed_tools.md
+tool_registry_file: .harness/tools/tool_registry.yaml
+

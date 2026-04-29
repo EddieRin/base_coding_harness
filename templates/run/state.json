@@ -1,0 +1,9 @@
+{
+  "run_id": "<run-id>",
+  "phase": "INTAKE",
+  "status": "open",
+  "active_task": null,
+  "notes": [],
+  "updated_at": "<timestamp>"
+}
+

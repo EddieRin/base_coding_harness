@@ -1,0 +1,17 @@
+{
+  "template_repo": "<template-repo>",
+  "profile": "default",
+  "adapters": [
+    "codex",
+    "claude",
+    "cursor"
+  ],
+  "mode": "merge",
+  "copied": [],
+  "merged": [],
+  "skipped": [],
+  "notes": [
+    "Example only; not current repository history."
+  ]
+}
+

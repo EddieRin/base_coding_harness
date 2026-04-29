@@ -1,0 +1,6 @@
+role = "archivist"
+entrypoint = "AGENTS.md"
+protocol = ".harness/protocol.md"
+allowed_tools = ".harness/tools/allowed_tools.md"
+notes = "Maintain run hygiene without writing transient template history into memory."
+
