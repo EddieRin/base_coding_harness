@@ -2,12 +2,18 @@
   "run_id": "<run-id>",
   "title": "Execution plan",
   "goal": "",
+  "selected_phase_profile": "default",
+  "current_project_phase": "REQUIREMENTS",
+  "phase_outputs": [],
+  "ready_gates": [],
+  "skipped_phases": [],
+  "skip_reason": [],
   "assumptions": [],
   "constraints": [],
   "steps": [],
+  "verification_plan": [],
   "verification": [],
   "risks": [],
   "approvals_required": [],
   "status": "draft"
 }
-

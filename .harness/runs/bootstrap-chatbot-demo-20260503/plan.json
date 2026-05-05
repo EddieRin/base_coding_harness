@@ -1,0 +1,57 @@
+{
+  "run_id": "bootstrap-chatbot-demo-20260503",
+  "title": "Bootstrap Coding Harness into /root/chatbot_demo",
+  "goal": "Apply the current harness template to /root/chatbot_demo with a merge-oriented bootstrap flow and verify that the target passes the standard harness integrity check.",
+  "selected_phase_profile": "default",
+  "current_project_phase": "ARCHIVE",
+  "phase_outputs": [
+    "Docs-first run artifacts for the bootstrap request",
+    "A short technical design for bootstrap selection and safety choices",
+    "Bootstrapped harness files in /root/chatbot_demo",
+    "Target-side verification evidence and archival notes"
+  ],
+  "ready_gates": [
+    "REQUIREMENTS_READY_GATE",
+    "TECH_DESIGN_READY_GATE",
+    "DEVELOPMENT_READY_GATE",
+    "VERIFICATION_READY_GATE"
+  ],
+  "skipped_phases": [],
+  "skip_reason": [],
+  "assumptions": [
+    "/root/chatbot_demo is the intended target path for the bootstrap.",
+    "The target should preserve existing files by default instead of overwriting them.",
+    "No project-specific replacement allowed-tool manifests were supplied by the user."
+  ],
+  "constraints": [
+    "Bootstrap work must follow Plan First and Docs First before execution.",
+    "Verification claims must be truthful and reproducible.",
+    "The source template repository must not create or copy transient bootstrap history into .harness/memory.",
+    "No unauthorized tools or alternate tool interfaces may be introduced during bootstrap."
+  ],
+  "steps": [
+    "Document the run objective, requirements, acceptance criteria, and approved plan.",
+    "Capture the bootstrap design choices for profile, adapters, file mode, and verification approach.",
+    "Run a dry-run bootstrap preview for /root/chatbot_demo and review the summary.",
+    "Execute the real bootstrap into /root/chatbot_demo with profile=default, adapters=codex,claude,cursor, and mode=merge.",
+    "Run the target-side harness check, record the verification outcome, and archive the run."
+  ],
+  "verification_plan": [
+    "Run python3 scripts/check_docs_first.py --name bootstrap-chatbot-demo-20260503 before execution.",
+    "Run the dry-run bootstrap command and confirm the action summary matches expectations.",
+    "Run the real bootstrap command and rely on its built-in post-check, then confirm python3 scripts/check_harness.py passes in /root/chatbot_demo."
+  ],
+  "verification": [
+    "Passed: python3 scripts/check_docs_first.py --name bootstrap-chatbot-demo-20260503.",
+    "Passed: python3 scripts/bootstrap_harness.py --target /root/chatbot_demo --profile default --adapters codex,claude,cursor --mode merge --dry-run.",
+    "Passed: python3 scripts/bootstrap_harness.py --target /root/chatbot_demo --profile default --adapters codex,claude,cursor --mode merge.",
+    "Passed: python3 scripts/check_harness.py inside /root/chatbot_demo."
+  ],
+  "risks": [
+    "A bootstrap selection bug could copy source-side transient artifacts into the target.",
+    "Merge mode will intentionally preserve any pre-existing target file, even if it is stale or partially customized.",
+    "If target entry docs are manually customized during the run, merge mode may skip rendering changes to those files."
+  ],
+  "approvals_required": [],
+  "status": "completed"
+}

@@ -1,0 +1,51 @@
+{
+  "run_id": "bootstrap-chatbot-demo",
+  "title": "Bootstrap Coding Harness into /root/chatbot_demo",
+  "goal": "Apply the current harness template to /root/chatbot_demo using a merge-oriented bootstrap flow and verify the target structure.",
+  "selected_phase_profile": "default",
+  "current_project_phase": "ARCHIVE",
+  "phase_outputs": [
+    "Bootstrapped harness files in the target project",
+    "Bootstrap dry-run and post-run verification evidence"
+  ],
+  "ready_gates": [
+    "REQUIREMENTS_READY_GATE",
+    "TECH_DESIGN_READY_GATE",
+    "DEVELOPMENT_READY_GATE",
+    "VERIFICATION_READY_GATE"
+  ],
+  "skipped_phases": [],
+  "skip_reason": [],
+  "assumptions": [
+    "/root/chatbot_demo is the intended target path.",
+    "The target should preserve existing files by default.",
+    "No project-specific replacement tool manifests were supplied by the user."
+  ],
+  "constraints": [
+    "Bootstrap work must follow Plan First.",
+    "Verification must be truthful and reproducible.",
+    "Unauthorized tools or interfaces must not be introduced.",
+    "Transient source-side run artifacts should not be copied into the target."
+  ],
+  "steps": [
+    "Inspect target state and bootstrap workflow requirements.",
+    "Patch bootstrap selection to exclude source-side transient run/bootstrap artifacts.",
+    "Review a dry-run bootstrap summary for /root/chatbot_demo.",
+    "Execute the real bootstrap with profile=default, adapters=codex,claude,cursor, mode=merge.",
+    "Run target-side post-bootstrap checks and record outcomes."
+  ],
+  "verification_plan": [
+    "Review the dry-run summary for expected copied and skipped files.",
+    "Run python scripts/check_harness.py in /root/chatbot_demo after bootstrap."
+  ],
+  "verification": [
+    "Review dry-run summary for expected copied/skipped files.",
+    "Run python scripts/check_harness.py in /root/chatbot_demo after bootstrap."
+  ],
+  "risks": [
+    "Merge mode will not update pre-existing target files even if they are stale.",
+    "Bootstrap selection bugs could pollute the target with template execution artifacts."
+  ],
+  "approvals_required": [],
+  "status": "completed"
+}

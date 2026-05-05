@@ -1,3 +1,4 @@
+# >>> coding-harness targets >>>
 PYTHON ?= python
 
 check:
@@ -5,6 +6,9 @@ check:
 
 check-harness:
 	$(PYTHON) scripts/check_harness.py
+
+check-docs-first:
+	$(PYTHON) scripts/check_docs_first.py
 
 init-run:
 	$(PYTHON) scripts/init_run.py --name demo-run
@@ -26,3 +30,4 @@ bootstrap-dry-run:
 
 bootstrap:
 	$(PYTHON) scripts/bootstrap_harness.py --target ../demo-project --profile default --adapters codex,claude,cursor --mode merge
+# <<< coding-harness targets <<<

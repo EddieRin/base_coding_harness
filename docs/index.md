@@ -4,6 +4,7 @@
 
 - [Harness Engineering](principles/harness_engineering.md)
 - [Agent Legibility](principles/agent_legibility.md)
+- [Documentation First](principles/documentation_first.md)
 - [Repo as Memory](principles/repo_as_memory.md)
 - [Verification First](principles/verification_first.md)
 - [Tool-Agnostic Design](principles/tool_agnostic_design.md)
@@ -18,6 +19,17 @@
 - [Review](../.harness/workflows/review.md)
 - [Retrospective](../.harness/workflows/retrospective.md)
 - [Bootstrap](../.harness/workflows/bootstrap.md)
+
+## State Machine
+
+- [State Machine Overview](../.harness/state_machine.md)
+- [Phase Profiles](../.harness/phase_profiles/README.md)
+- [Default Profile](../.harness/phase_profiles/default.yaml)
+- [UI Feature Profile](../.harness/phase_profiles/ui_feature.yaml)
+- [Backend Feature Profile](../.harness/phase_profiles/backend_feature.yaml)
+- [Bugfix Profile](../.harness/phase_profiles/bugfix.yaml)
+- [Docs Only Profile](../.harness/phase_profiles/docs_only.yaml)
+- [LLM Data Task Profile](../.harness/phase_profiles/llm_data_task.yaml)
 
 ## Memory Templates
 
@@ -77,5 +89,5 @@
 
 - [Glossary](glossary.md)
 - [Repository Check Script](../scripts/check_harness.py)
+- [Docs-First Check Script](../scripts/check_docs_first.py)
 - [Link Verification Script](../scripts/verify_links.py)
-

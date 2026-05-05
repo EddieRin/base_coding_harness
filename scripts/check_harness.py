@@ -8,9 +8,12 @@ import re
 import sys
 from pathlib import Path
 
+from harness_run_validation import validate_run_directories
+
 
 REQUIRED_DIRS = [
     ".harness",
+    ".harness/phase_profiles",
     ".harness/tools",
     ".harness/memory",
     ".harness/workflows",
@@ -29,6 +32,7 @@ REQUIRED_FILES = [
     "CLAUDE.md",
     "PLANS.md",
     ".harness/protocol.md",
+    ".harness/state_machine.md",
     ".harness/bootstrap.md",
     ".harness/tools/allowed_tools.md",
     ".harness/tools/prohibited_tools.md",
@@ -39,7 +43,15 @@ REQUIRED_FILES = [
     ".harness/tools/mcp_servers.example.json",
     ".codex/README.md",
     ".claude/README.md",
+    ".claude/commands/harness-bootstrap.md",
+    ".claude/commands/harness-plan.md",
+    ".claude/commands/harness-review.md",
+    ".claude/commands/harness-retrospective.md",
+    ".claude/commands/harness-tools.md",
+    ".claude/commands/harness-verify.md",
     ".cursor/rules/harness.mdc",
+    "scripts/check_docs_first.py",
+    "scripts/harness_run_validation.py",
     "templates/bootstrap/bootstrap_manifest.example.json",
     "templates/tools/tool_registry.template.yaml",
 ]
@@ -62,6 +74,48 @@ REQUIRED_TOOL_FIELDS = {
     "verification_commands",
     "notes",
 }
+
+CLAUDE_RESERVED_COMMAND_NAMES = {
+    "add-dir",
+    "agents",
+    "bug",
+    "clear",
+    "compact",
+    "config",
+    "cost",
+    "doctor",
+    "help",
+    "init",
+    "login",
+    "logout",
+    "mcp",
+    "memory",
+    "model",
+    "permissions",
+    "plan",
+    "pr_comments",
+    "review",
+    "status",
+    "statusline",
+    "terminal-setup",
+    "vim",
+}
+REQUIRED_PHASE_PROFILE_FILES = [
+    ".harness/phase_profiles/default.yaml",
+    ".harness/phase_profiles/ui_feature.yaml",
+    ".harness/phase_profiles/backend_feature.yaml",
+    ".harness/phase_profiles/bugfix.yaml",
+    ".harness/phase_profiles/docs_only.yaml",
+    ".harness/phase_profiles/llm_data_task.yaml",
+]
+OLD_GLOBAL_LIFECYCLE = (
+    "INTAKE -> CONTEXT_GATHERING -> PLANNING -> PLAN_REVIEW -> DOCS_READY_GATE -> "
+    "EXECUTION -> SELF_VERIFICATION -> REVIEW -> FIX_ITERATION -> RETROSPECTIVE -> ARCHIVE"
+)
+PHASE_INTERNAL_LIFECYCLE = (
+    "INTAKE -> CONTEXT_GATHERING -> PLANNING -> PLAN_REVIEW -> EXECUTION -> "
+    "SELF_VERIFICATION -> REVIEW -> FIX_ITERATION -> READY_GATE -> DONE"
+)
 
 
 def error(message: str, errors: list[str]) -> None:
@@ -154,6 +208,83 @@ def validate_required_paths(root: Path, errors: list[str]) -> None:
             error(f"Missing required file: {relative}", errors)
 
 
+def validate_phased_state_machine_files(root: Path, errors: list[str]) -> None:
+    state_machine = root / ".harness/state_machine.md"
+    if not state_machine.is_file() or not read_text(state_machine).strip():
+        error(".harness/state_machine.md must exist and be non-empty", errors)
+
+    for relative in REQUIRED_PHASE_PROFILE_FILES:
+        path = root / relative
+        if not path.is_file() or not read_text(path).strip():
+            error(f"{relative} must exist and be non-empty", errors)
+
+
+def validate_template_state(root: Path, errors: list[str]) -> None:
+    state_path = root / "templates/run/state.json"
+    if not state_path.is_file():
+        error("Missing required file: templates/run/state.json", errors)
+        return
+
+    try:
+        payload = json.loads(read_text(state_path))
+    except json.JSONDecodeError as exc:
+        error(f"templates/run/state.json must contain valid JSON: {exc}", errors)
+        return
+
+    for field in ["project_phase", "phase_state", "active_phase_profile"]:
+        if field not in payload:
+            error(f"templates/run/state.json must contain `{field}`", errors)
+
+
+def validate_state_schema_structure(root: Path, errors: list[str]) -> None:
+    schema_path = root / ".harness/state_schema.json"
+    if not schema_path.is_file():
+        error("Missing required file: .harness/state_schema.json", errors)
+        return
+
+    try:
+        payload = json.loads(read_text(schema_path))
+    except json.JSONDecodeError as exc:
+        error(f".harness/state_schema.json must contain valid JSON: {exc}", errors)
+        return
+
+    properties = payload.get("properties")
+    if not isinstance(properties, dict):
+        error(".harness/state_schema.json must define object properties", errors)
+        return
+
+    for field in ["project_phase", "phase_state"]:
+        entry = properties.get(field)
+        if not isinstance(entry, dict):
+            error(f".harness/state_schema.json must define `{field}`", errors)
+            continue
+        enum_values = entry.get("enum")
+        if not isinstance(enum_values, list) or not enum_values:
+            error(f".harness/state_schema.json must define a non-empty enum for `{field}`", errors)
+
+
+def validate_lifecycle_model(root: Path, errors: list[str]) -> None:
+    lifecycle_text = read_text(root / ".harness/lifecycle.md")
+    lowered = lifecycle_text.lower()
+
+    if OLD_GLOBAL_LIFECYCLE in lifecycle_text:
+        error(".harness/lifecycle.md must not describe the old lifecycle as the unique global flow", errors)
+    if PHASE_INTERNAL_LIFECYCLE not in lifecycle_text:
+        error(".harness/lifecycle.md must document the phase-internal lifecycle chain", errors)
+    if "not the global project flow" not in lowered:
+        error(".harness/lifecycle.md must state that phase_state is not the global project flow", errors)
+
+
+def validate_state_machine_references(root: Path, errors: list[str]) -> None:
+    agents_text = read_text(root / "AGENTS.md")
+    if ".harness/state_machine.md" not in agents_text:
+        error("AGENTS.md must reference .harness/state_machine.md", errors)
+
+    plans_text = read_text(root / "PLANS.md")
+    if "phase_profile" not in plans_text and "active_phase_profile" not in plans_text:
+        error("PLANS.md must reference phase_profile or active_phase_profile", errors)
+
+
 def validate_markdown_nonempty(root: Path, errors: list[str]) -> None:
     for path in sorted(root.rglob("*.md")):
         if path.is_file() and not read_text(path).strip():
@@ -209,6 +340,21 @@ def validate_adapter_refs(root: Path, errors: list[str]) -> None:
             error(f"{relative} must reference .harness/tools/allowed_tools.md", errors)
 
 
+def validate_claude_commands(root: Path, errors: list[str]) -> None:
+    commands_dir = root / ".claude/commands"
+    if not commands_dir.is_dir():
+        error("Missing required directory: .claude/commands", errors)
+        return
+
+    command_names = {path.stem for path in commands_dir.rglob("*.md") if path.is_file()}
+    for name in sorted(command_names):
+        if name in CLAUDE_RESERVED_COMMAND_NAMES:
+            error(
+                f".claude/commands/{name}.md conflicts with a Claude built-in or reserved mode name",
+                errors,
+            )
+
+
 def validate_allowed_tools_alignment(
     root: Path, registry_tools: list[dict[str, str]], errors: list[str]
 ) -> None:
@@ -248,8 +394,26 @@ def validate_allowed_tools_alignment(
 
 
 def validate_template_repo_state(root: Path, errors: list[str]) -> None:
-    if (root / ".harness/bootstrap_record.json").exists():
-        error("Template repository must not contain .harness/bootstrap_record.json", errors)
+    record_path = root / ".harness/bootstrap_record.json"
+    if not record_path.exists():
+        return
+
+    try:
+        payload = json.loads(read_text(record_path))
+    except json.JSONDecodeError as exc:
+        error(f"Invalid JSON in {record_path.relative_to(root)}: {exc}", errors)
+        return
+
+    target = payload.get("target")
+    if not isinstance(target, str) or not target.strip():
+        error("bootstrap_record.json must contain a non-empty target path", errors)
+        return
+
+    if Path(target).resolve() != root.resolve():
+        error(
+            "Template repository must not contain .harness/bootstrap_record.json unless it is the recorded bootstrap target",
+            errors,
+        )
 
 
 def has_registry_tool(registry_tools: list[dict[str, str]], name: str) -> bool:
@@ -298,13 +462,20 @@ def main() -> int:
     errors: list[str] = []
 
     validate_required_paths(root, errors)
+    validate_phased_state_machine_files(root, errors)
     validate_markdown_nonempty(root, errors)
     validate_json_files(root, errors)
+    validate_template_state(root, errors)
+    validate_state_schema_structure(root, errors)
     _, registry_tools = validate_yaml_files(root, errors)
+    validate_lifecycle_model(root, errors)
+    validate_state_machine_references(root, errors)
     validate_adapter_refs(root, errors)
+    validate_claude_commands(root, errors)
     validate_allowed_tools_alignment(root, registry_tools, errors)
     validate_template_repo_state(root, errors)
     validate_tool_specific_constraints(root, registry_tools, errors)
+    errors.extend(validate_run_directories(root / ".harness/runs"))
 
     if errors:
         print("Harness check failed:")

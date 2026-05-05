@@ -1,0 +1,56 @@
+{
+  "run_id": "phase-state-machine-upgrade",
+  "title": "Upgrade harness task coordination to a three-layer phased state machine",
+  "goal": "Introduce project phases, phase-internal lifecycle states, and ready gates so the harness can model different task types without forcing a single global chain.",
+  "selected_phase_profile": "default",
+  "current_project_phase": "ARCHIVE",
+  "phase_outputs": [
+    "Updated lifecycle/protocol/roles documentation",
+    "New state machine reference and phase profiles",
+    "Updated schemas and run templates",
+    "Updated init, validation, and bootstrap-facing scripts"
+  ],
+  "ready_gates": [
+    "REQUIREMENTS_READY_GATE",
+    "TECH_DESIGN_READY_GATE",
+    "DEVELOPMENT_READY_GATE",
+    "VERIFICATION_READY_GATE"
+  ],
+  "skipped_phases": [],
+  "skip_reason": [],
+  "assumptions": [
+    "The harness should keep the old lifecycle concepts as phase-internal states instead of deleting them.",
+    "A lightweight task may skip whole project phases if its selected profile allows that skip.",
+    "Validation scripts may be updated beyond the user's minimum file list when necessary to keep the harness coherent."
+  ],
+  "constraints": [
+    "Do not record this migration in `.harness/memory/`.",
+    "Do not add new authorized tools.",
+    "Keep verification claims truthful and reproducible.",
+    "Preserve the docs-first execution gate for nontrivial runs."
+  ],
+  "steps": [
+    "Document the current run and confirm the existing docs-first gate requirements.",
+    "Define the new three-layer state machine in the shared harness docs and references.",
+    "Update schemas, templates, and phase-profile assets to encode the new model.",
+    "Update initialization and validation scripts so new runs can select profiles and the harness can validate the new state format.",
+    "Run the required repository checks, fix any failures, and record the results."
+  ],
+  "verification_plan": [
+    "Run `python scripts/check_harness.py`.",
+    "Run `make check`.",
+    "Inspect the generated template files and profile definitions for the required fields and gate mappings."
+  ],
+  "verification": [
+    "Run `python scripts/check_harness.py`.",
+    "Run `make check`.",
+    "Confirm `templates/run/state.json` contains `project_phase`, `phase_state`, and `active_phase_profile`."
+  ],
+  "risks": [
+    "Legacy validation code may still assume the old `phase/docs_ready/plan_reviewed/execution_ready` structure.",
+    "Related docs outside the requested file list may still describe the old chain and create drift.",
+    "Existing example runs may need compatibility handling if validators are tightened."
+  ],
+  "approvals_required": [],
+  "status": "completed"
+}

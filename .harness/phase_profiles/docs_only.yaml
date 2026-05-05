@@ -1,0 +1,49 @@
+profile: docs_only
+display_name: Documentation-only flow
+applies_to: Documentation tasks that do not require separate prototype, technical design, integration, or delivery phases.
+phase_list:
+  - REQUIREMENTS
+  - DEVELOPMENT
+  - VERIFICATION
+  - ARCHIVE
+stages:
+  - project_phase: REQUIREMENTS
+    required_outputs:
+      - objective.md
+      - requirement_brief.md
+      - acceptance_criteria.md
+      - plan.json
+    ready_gate: REQUIREMENTS_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Audience, scope, source materials, and acceptance criteria are explicit.
+  - project_phase: DEVELOPMENT
+    required_outputs:
+      - development/
+      - task_queue.json
+    ready_gate: DEVELOPMENT_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - The documentation update is drafted, reviewed for clarity, and ready for verification.
+  - project_phase: VERIFICATION
+    required_outputs:
+      - verification/
+      - verification_report.md
+      - review_report.md
+    ready_gate: VERIFICATION_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Link checks, consistency review, and required validation for the documentation set are complete.
+  - project_phase: ARCHIVE
+    required_outputs:
+      - state.json
+      - plan.json
+      - verification_report.md
+    ready_gate: null
+    skip_conditions:
+      - Never skipped; this is the terminal phase.
+    pass_criteria:
+      - The documentation run is ready for archival closeout.

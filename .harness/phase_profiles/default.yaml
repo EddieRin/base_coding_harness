@@ -1,0 +1,74 @@
+profile: default
+display_name: Default engineering flow
+applies_to: Generic repository work that needs requirements, technical design, development, verification, and closeout, but does not require mandatory prototyping or delivery packaging.
+phase_list:
+  - REQUIREMENTS
+  - TECH_DESIGN
+  - DEVELOPMENT
+  - VERIFICATION
+  - RETROSPECTIVE
+  - ARCHIVE
+stages:
+  - project_phase: REQUIREMENTS
+    required_outputs:
+      - objective.md
+      - requirement_brief.md
+      - acceptance_criteria.md
+      - plan.json
+    ready_gate: REQUIREMENTS_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Scope, constraints, acceptance criteria, and selected phase profile are explicit.
+      - Any skipped downstream phases are documented with reasons.
+  - project_phase: TECH_DESIGN
+    required_outputs:
+      - tech_design/
+      - decision_log.md
+      - plan.json
+    ready_gate: TECH_DESIGN_READY_GATE
+    skip_conditions:
+      - Skip only when the change is too small to justify separate design documentation and the plan records that decision.
+    pass_criteria:
+      - Technical approach, risks, and integration assumptions are documented.
+      - Implementation can proceed without unresolved design ambiguity.
+  - project_phase: DEVELOPMENT
+    required_outputs:
+      - development/
+      - task_queue.json
+      - state.json
+    ready_gate: DEVELOPMENT_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Planned implementation work is complete enough for formal verification.
+      - Outstanding issues are either resolved or recorded as blockers.
+  - project_phase: VERIFICATION
+    required_outputs:
+      - verification/
+      - verification_report.md
+      - review_report.md
+    ready_gate: VERIFICATION_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Required checks have been run truthfully.
+      - Review findings are resolved or explicitly accepted with rationale.
+  - project_phase: RETROSPECTIVE
+    required_outputs:
+      - retrospective.md
+    ready_gate: null
+    skip_conditions:
+      - Skip only when the task is too small to produce reusable lessons and the plan records that omission.
+    pass_criteria:
+      - Reusable lessons or an explicit no-op retrospective decision is recorded.
+  - project_phase: ARCHIVE
+    required_outputs:
+      - state.json
+      - plan.json
+      - verification_report.md
+    ready_gate: null
+    skip_conditions:
+      - Never skipped; this is the terminal phase.
+    pass_criteria:
+      - The run artifacts are complete enough to preserve or archive.

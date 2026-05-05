@@ -1,7 +1,5 @@
 {
   "entrypoint": "AGENTS.md",
   "protocol": ".harness/protocol.md",
-  "allowedToolsFile": ".harness/tools/allowed_tools.md",
-  "planFirst": true
+  "allowedToolsFile": ".harness/tools/allowed_tools.md"
 }
-

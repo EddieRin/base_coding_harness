@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    "Patch bootstrap doc rendering",
+    "Update bootstrap documentation",
+    "Re-run bootstrap for /root/chatbot_demo",
+    "Verify rendered target docs",
+    "Finalize run reports"
+  ]
+}

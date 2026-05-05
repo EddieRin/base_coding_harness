@@ -9,6 +9,19 @@ This repository is a reusable Coding Harness template for coding CLI agents. It 
 - `.codex/`, `.claude/`, and `.cursor/` as thin adapter layers that point back to the shared harness contract.
 - `scripts/` and `Makefile` targets for repeatable checks, run initialization, archival, adapter sync checks, link validation, and project bootstrap.
 
+## Docs-First Mode
+
+This harness runs in strong docs-first mode for nontrivial work:
+
+- create a run directory first
+- complete `objective.md`, `requirement_brief.md`, `acceptance_criteria.md`, and `plan.json`
+- pass the docs-first gate before moving the run into `EXECUTION`
+
+The gate is enforced through:
+
+- `python scripts/check_docs_first.py`
+- `python scripts/reset_coordination.py --name <run> --phase EXECUTION`
+
 ## Using This Harness
 
 ### Codex
@@ -18,6 +31,8 @@ Start with `AGENTS.md`, then follow `.codex/README.md`.
 ### Claude Code
 
 Start with `AGENTS.md`, then follow `CLAUDE.md` and `.claude/README.md`.
+
+For Claude Code, project slash commands under `.claude/commands/` are intentionally namespaced with `harness-*`. Plan mode remains the native Claude Code permission mode toggled with `Shift+Tab` and is not redefined by this harness.
 
 ### Cursor
 
@@ -35,10 +50,23 @@ Initialize a new run:
 python scripts/init_run.py --name demo-run
 ```
 
+Fill the required run docs, then verify docs-first readiness:
+
+```bash
+python scripts/check_docs_first.py --name demo-run
+```
+
+Advance the run to execution only after the gate passes:
+
+```bash
+python scripts/reset_coordination.py --name demo-run --phase EXECUTION
+```
+
 Run harness checks:
 
 ```bash
 python scripts/check_harness.py
+python scripts/check_docs_first.py
 make check-harness
 ```
 

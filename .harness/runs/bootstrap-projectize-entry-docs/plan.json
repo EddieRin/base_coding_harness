@@ -1,0 +1,52 @@
+{
+  "run_id": "bootstrap-projectize-entry-docs",
+  "title": "Projectize top-level target entry docs during bootstrap",
+  "goal": "Ensure bootstrapped target repositories receive project-scoped `AGENTS.md` and `README.md` content instead of template-repository introductions.",
+  "selected_phase_profile": "default",
+  "current_project_phase": "ARCHIVE",
+  "phase_outputs": [
+    "Target-aware AGENTS and README rendering during bootstrap",
+    "Verification evidence for both source and target repositories"
+  ],
+  "ready_gates": [
+    "REQUIREMENTS_READY_GATE",
+    "TECH_DESIGN_READY_GATE",
+    "DEVELOPMENT_READY_GATE",
+    "VERIFICATION_READY_GATE"
+  ],
+  "skipped_phases": [],
+  "skip_reason": [],
+  "assumptions": [
+    "/root/chatbot_demo should behave like a target project, not like the template repository.",
+    "Top-level entry docs that still match template content may be safely rewritten during bootstrap.",
+    "User-customized target docs should be preserved in merge mode."
+  ],
+  "constraints": [
+    "Bootstrap must stay non-destructive by default.",
+    "Shared read order and protocol references must remain valid.",
+    "Verification must be truthful.",
+    "The resulting bootstrap should remain idempotent."
+  ],
+  "steps": [
+    "Implement target-aware rendering for `AGENTS.md` and `README.md` in the bootstrap script.",
+    "Document the rendering behavior in bootstrap docs.",
+    "Re-run bootstrap for `/root/chatbot_demo` and inspect the rendered files.",
+    "Run repository checks and record outcomes."
+  ],
+  "verification_plan": [
+    "Run `python scripts/check_harness.py` in `/root/base_coding_harness`.",
+    "Run `python scripts/check_harness.py` in `/root/chatbot_demo`.",
+    "Inspect `/root/chatbot_demo/AGENTS.md` and `/root/chatbot_demo/README.md` after bootstrap."
+  ],
+  "verification": [
+    "Run `python scripts/check_harness.py` in `/root/base_coding_harness`.",
+    "Run `python scripts/check_harness.py` in `/root/chatbot_demo`.",
+    "Inspect `/root/chatbot_demo/AGENTS.md` and `/root/chatbot_demo/README.md` after bootstrap."
+  ],
+  "risks": [
+    "Overwriting target-specific docs by mistake would violate merge expectations.",
+    "Rendered docs could drift from the shared harness read order or references."
+  ],
+  "approvals_required": [],
+  "status": "completed"
+}

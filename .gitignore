@@ -2,6 +2,8 @@
 .harness/archive/
 .harness/runs/*/tmp/
 .harness/runs/*/.cache/
+__pycache__/
+*.pyc
+.claude/settings.local.json
 *.bak-*
 # <<< coding-harness ignores <<<
-

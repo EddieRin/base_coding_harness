@@ -1,0 +1,102 @@
+profile: ui_feature
+display_name: UI feature flow
+applies_to: UI pages, screen refactors, interaction-heavy features, and frontend work that benefits from prototyping before implementation.
+phase_list:
+  - REQUIREMENTS
+  - PROTOTYPE_DESIGN
+  - TECH_DESIGN
+  - DEVELOPMENT
+  - INTEGRATION
+  - VERIFICATION
+  - DELIVERY
+  - RETROSPECTIVE
+  - ARCHIVE
+stages:
+  - project_phase: REQUIREMENTS
+    required_outputs:
+      - objective.md
+      - requirement_brief.md
+      - acceptance_criteria.md
+      - plan.json
+    ready_gate: REQUIREMENTS_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - User goals, screen scope, constraints, and success criteria are clear.
+      - The profile selection is justified for UI-heavy work.
+  - project_phase: PROTOTYPE_DESIGN
+    required_outputs:
+      - prototype/
+      - decision_log.md
+    ready_gate: PROTOTYPE_READY_GATE
+    skip_conditions:
+      - Skip only when an approved design already exists and the plan points to it directly.
+    pass_criteria:
+      - The proposed UI flow, layout direction, and interaction intent are reviewable.
+      - Open UX questions are either resolved or explicitly tracked.
+  - project_phase: TECH_DESIGN
+    required_outputs:
+      - tech_design/
+      - plan.json
+    ready_gate: TECH_DESIGN_READY_GATE
+    skip_conditions:
+      - Skip only when the change is presentation-only and no technical coordination is needed.
+    pass_criteria:
+      - Component structure, data dependencies, and implementation approach are explicit.
+      - The design can be built without avoidable architectural churn.
+  - project_phase: DEVELOPMENT
+    required_outputs:
+      - development/
+      - task_queue.json
+    ready_gate: DEVELOPMENT_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - The UI implementation is complete enough for cross-surface integration and formal checks.
+  - project_phase: INTEGRATION
+    required_outputs:
+      - integration/
+      - verification_report.md
+    ready_gate: INTEGRATION_READY_GATE
+    skip_conditions:
+      - Skip only when the feature has no shared layout, routing, data, or release-surface dependencies.
+    pass_criteria:
+      - Shared routing, data flow, styling, and neighboring screens work together as intended.
+  - project_phase: VERIFICATION
+    required_outputs:
+      - verification/
+      - verification_report.md
+      - review_report.md
+    ready_gate: VERIFICATION_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Required frontend checks and review passes are complete.
+      - Regressions, layout issues, and behavior gaps are addressed or accepted explicitly.
+  - project_phase: DELIVERY
+    required_outputs:
+      - delivery/
+      - review_report.md
+    ready_gate: DELIVERY_READY_GATE
+    skip_conditions:
+      - Skip only when there is no release, handoff, or rollout artifact to prepare.
+    pass_criteria:
+      - Handoff or release-facing notes are complete enough for downstream consumers.
+  - project_phase: RETROSPECTIVE
+    required_outputs:
+      - retrospective.md
+    ready_gate: null
+    skip_conditions:
+      - Skip only when the task is too small to produce reusable UI lessons.
+    pass_criteria:
+      - Reusable design or implementation lessons are captured.
+  - project_phase: ARCHIVE
+    required_outputs:
+      - state.json
+      - plan.json
+      - verification_report.md
+    ready_gate: null
+    skip_conditions:
+      - Never skipped; this is the terminal phase.
+    pass_criteria:
+      - The run is ready for archival closeout.

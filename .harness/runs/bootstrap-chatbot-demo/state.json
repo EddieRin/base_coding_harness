@@ -1,0 +1,12 @@
+{
+  "project_phase": "ARCHIVE",
+  "phase_state": "DONE",
+  "current_role": "archivist",
+  "current_task_id": null,
+  "active_phase_profile": "default",
+  "last_gate": "VERIFICATION_READY_GATE",
+  "last_verdict": "passed",
+  "retry_count": 0,
+  "blocked": false,
+  "block_reason": null
+}

@@ -1,0 +1,9 @@
+{
+  "tasks": [
+    "Patch bootstrap selection to skip source-side run artifacts",
+    "Re-run dry-run for /root/chatbot_demo",
+    "Execute real bootstrap",
+    "Run post-bootstrap checks",
+    "Finalize run verification and review reports"
+  ]
+}

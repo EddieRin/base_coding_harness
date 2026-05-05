@@ -3,38 +3,123 @@
   "title": "Harness Run State",
   "type": "object",
   "required": [
-    "run_id",
-    "phase",
-    "status",
-    "updated_at"
+    "project_phase",
+    "phase_state",
+    "current_role",
+    "current_task_id",
+    "active_phase_profile",
+    "last_gate",
+    "last_verdict",
+    "retry_count",
+    "blocked",
+    "block_reason"
   ],
   "properties": {
-    "run_id": {
+    "project_phase": {
       "type": "string",
-      "minLength": 1
+      "enum": [
+        "REQUIREMENTS",
+        "PROTOTYPE_DESIGN",
+        "TECH_DESIGN",
+        "DEVELOPMENT",
+        "INTEGRATION",
+        "VERIFICATION",
+        "DELIVERY",
+        "RETROSPECTIVE",
+        "ARCHIVE"
+      ]
     },
-    "phase": {
-      "type": "string"
+    "phase_state": {
+      "type": "string",
+      "enum": [
+        "INTAKE",
+        "CONTEXT_GATHERING",
+        "PLANNING",
+        "PLAN_REVIEW",
+        "EXECUTION",
+        "SELF_VERIFICATION",
+        "REVIEW",
+        "FIX_ITERATION",
+        "READY_GATE",
+        "DONE",
+        "BLOCKED"
+      ]
     },
-    "status": {
-      "type": "string"
+    "gate": {
+      "type": "string",
+      "enum": [
+        "REQUIREMENTS_READY_GATE",
+        "PROTOTYPE_READY_GATE",
+        "TECH_DESIGN_READY_GATE",
+        "DEVELOPMENT_READY_GATE",
+        "INTEGRATION_READY_GATE",
+        "VERIFICATION_READY_GATE",
+        "DELIVERY_READY_GATE"
+      ]
     },
-    "active_task": {
+    "current_role": {
+      "type": "string",
+      "enum": [
+        "planner",
+        "executor",
+        "reviewer",
+        "archivist",
+        "bootstrapper",
+        "tool-governor"
+      ]
+    },
+    "current_task_id": {
       "type": [
         "string",
         "null"
       ]
     },
-    "notes": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "active_phase_profile": {
+      "type": "string",
+      "minLength": 1
     },
-    "updated_at": {
-      "type": "string"
+    "last_gate": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "REQUIREMENTS_READY_GATE",
+        "PROTOTYPE_READY_GATE",
+        "TECH_DESIGN_READY_GATE",
+        "DEVELOPMENT_READY_GATE",
+        "INTEGRATION_READY_GATE",
+        "VERIFICATION_READY_GATE",
+        "DELIVERY_READY_GATE",
+        null
+      ]
+    },
+    "last_verdict": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "passed",
+        "failed",
+        "skipped",
+        "blocked",
+        null
+      ]
+    },
+    "retry_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "blocked": {
+      "type": "boolean"
+    },
+    "block_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   },
   "additionalProperties": true
 }
-

@@ -1,49 +1,40 @@
 # Lifecycle
 
-## Core Lifecycle
+## Phase-Internal Lifecycle
+
+This lifecycle defines `phase_state`. It is not the global project flow. It runs inside the current `project_phase`.
+
+`INTAKE -> CONTEXT_GATHERING -> PLANNING -> PLAN_REVIEW -> EXECUTION -> SELF_VERIFICATION -> REVIEW -> FIX_ITERATION -> READY_GATE -> DONE`
 
 1. `INTAKE`
-   Clarify the request, constraints, success criteria, and required approvals.
+   Clarify the scope, constraints, desired outputs, and approvals for the current `project_phase`.
 2. `CONTEXT_GATHERING`
-   Read the relevant repository files, schemas, and adapter instructions.
+   Read the relevant repository files, existing run artifacts, schemas, and adapter instructions for the current phase.
 3. `PLANNING`
-   Write or update the plan when required by `PLANS.md`.
+   Write or refine the run plan for the current phase when required by `PLANS.md`.
 4. `PLAN_REVIEW`
-   Confirm the plan is actionable, testable, and consistent with tool policy.
+   Confirm the phase plan is actionable, testable, profile-consistent, and compliant with tool policy.
 5. `EXECUTION`
-   Make the required changes in the repository.
+   Produce the outputs required for the current phase.
 6. `SELF_VERIFICATION`
-   Run checks and record truthful outcomes in the current run artifacts.
+   Run truthful checks against the outputs created in the current phase.
 7. `REVIEW`
-   Perform code, behavior, and risk review.
+   Review correctness, risks, regressions, and phase completeness.
 8. `FIX_ITERATION`
-   Resolve defects found during verification or review.
-9. `RETROSPECTIVE`
-   Capture reusable lessons in the run artifacts or future project memory, not in this template's current build history.
-10. `ARCHIVE`
-    Archive the completed run when appropriate.
+   Rework the current phase after review, verification, or gate failures.
+9. `READY_GATE`
+   Evaluate the named gate for the current `project_phase`. A passing verdict is required before advancing to the next phase.
+10. `DONE`
+    Mark the current `project_phase` as complete and prepare the transition to the next `project_phase` or to `ARCHIVE`.
 
-## Bootstrap Lifecycle
+## Usage Rules
 
-1. `BOOTSTRAP_INTAKE`
-2. `BOOTSTRAP_SCOPE`
-3. `BOOTSTRAP_PLAN`
-4. `BOOTSTRAP_COPY_OR_MERGE`
-5. `BOOTSTRAP_POST_CHECK`
-6. `BOOTSTRAP_RECORD`
-7. `BOOTSTRAP_HANDOFF`
+- The phase-internal lifecycle is reusable and may run in `REQUIREMENTS`, `PROTOTYPE_DESIGN`, `TECH_DESIGN`, `DEVELOPMENT`, `INTEGRATION`, `VERIFICATION`, `DELIVERY`, `RETROSPECTIVE`, or `ARCHIVE`.
+- Lightweight phases may skip `CONTEXT_GATHERING`, `PLAN_REVIEW`, `SELF_VERIFICATION`, or `REVIEW` when the selected `phase_profile` explicitly allows that compression.
+- Every phase that maps to a named ready gate must reach `READY_GATE` before moving to the next `project_phase`.
+- When a gate fails, the run should usually move to `FIX_ITERATION`, increment `retry_count`, and attempt the same `project_phase` again.
+- `BLOCKED` is a valid `phase_state` in `state.json`, but it is not part of the happy-path lifecycle. Use it whenever progress stops on an external dependency, unresolved decision, missing approval, or failed prerequisite.
 
-`BOOTSTRAP_RECORD` is created only in target projects after a real bootstrap, never as part of constructing this template repository.
+## Specialized Flows
 
-## Tool Integration Lifecycle
-
-1. `TOOL_AUTH_REQUEST`
-2. `TOOL_SCOPE_REVIEW`
-3. `TOOL_PLAN`
-4. `TOOL_REGISTRY_UPDATE`
-5. `TOOL_ADAPTER_SYNC`
-6. `TOOL_VERIFICATION`
-7. `TOOL_APPROVAL_CLOSE`
-
-If a tool is not explicitly authorized by the user, the lifecycle stops before any registry or adapter change.
-
+Bootstrap and tool-governance workflows may add domain-specific checklists, but when they use standard run artifacts they should still map work onto the shared `project_phase`, `phase_state`, and `gate` model described in `.harness/state_machine.md`.

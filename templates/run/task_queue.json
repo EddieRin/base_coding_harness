@@ -1,4 +1,17 @@
 {
-  "tasks": []
+  "phase_profile": "default",
+  "current_project_phase": "REQUIREMENTS",
+  "tasks": [
+    {
+      "id": "<task-id>",
+      "title": "",
+      "project_phase": "REQUIREMENTS",
+      "phase_state": "PLANNING",
+      "ready_gate": "REQUIREMENTS_READY_GATE",
+      "owner_role": "planner",
+      "status": "todo",
+      "depends_on": [],
+      "required_outputs": []
+    }
+  ]
 }
-

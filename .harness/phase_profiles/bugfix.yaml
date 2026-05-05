@@ -1,0 +1,51 @@
+profile: bugfix
+display_name: Bugfix flow
+applies_to: Targeted defect fixes where the work should stay lean and phase compression is expected.
+phase_list:
+  - REQUIREMENTS
+  - DEVELOPMENT
+  - VERIFICATION
+  - ARCHIVE
+stages:
+  - project_phase: REQUIREMENTS
+    required_outputs:
+      - objective.md
+      - requirement_brief.md
+      - acceptance_criteria.md
+      - plan.json
+    ready_gate: REQUIREMENTS_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - The bug, expected behavior, scope boundary, and affected surfaces are explicit.
+  - project_phase: DEVELOPMENT
+    required_outputs:
+      - development/
+      - task_queue.json
+      - state.json
+    ready_gate: DEVELOPMENT_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - The fix is implemented and ready for targeted validation.
+      - `SELF_VERIFICATION` and `REVIEW` may happen as `phase_state` values inside this phase rather than as separate `project_phase` values.
+  - project_phase: VERIFICATION
+    required_outputs:
+      - verification/
+      - verification_report.md
+      - review_report.md
+    ready_gate: VERIFICATION_READY_GATE
+    skip_conditions:
+      - Skip only when the task is documentation-only and should use `docs_only` instead of `bugfix`.
+    pass_criteria:
+      - Targeted checks confirm the defect is fixed and nearby regressions are addressed.
+  - project_phase: ARCHIVE
+    required_outputs:
+      - state.json
+      - plan.json
+      - verification_report.md
+    ready_gate: null
+    skip_conditions:
+      - Never skipped; this is the terminal phase.
+    pass_criteria:
+      - The bugfix run is ready for archival closeout.

@@ -1,9 +1,12 @@
 {
-  "run_id": "<run-id>",
-  "phase": "INTAKE",
-  "status": "open",
-  "active_task": null,
-  "notes": [],
-  "updated_at": "<timestamp>"
+  "project_phase": "REQUIREMENTS",
+  "phase_state": "INTAKE",
+  "current_role": "planner",
+  "current_task_id": null,
+  "active_phase_profile": "default",
+  "last_gate": null,
+  "last_verdict": null,
+  "retry_count": 0,
+  "blocked": false,
+  "block_reason": null
 }
-

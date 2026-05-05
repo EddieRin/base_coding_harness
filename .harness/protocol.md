@@ -24,11 +24,13 @@ Role definitions live in `.harness/roles.md`.
 
 ## State Machine
 
-The shared task state follows the lifecycle in `.harness/lifecycle.md`:
+The shared task state is a three-layer model:
 
-`INTAKE -> CONTEXT_GATHERING -> PLANNING -> PLAN_REVIEW -> EXECUTION -> SELF_VERIFICATION -> REVIEW -> FIX_ITERATION -> RETROSPECTIVE -> ARCHIVE`
+- `project_phase` controls the macro stage of work such as `REQUIREMENTS`, `TECH_DESIGN`, or `VERIFICATION`.
+- `phase_state` controls the reusable lifecycle inside the active `project_phase`.
+- `gate` names the phase-exit checkpoint that must pass before the next `project_phase` may begin.
 
-Bootstrap and tool-integration flows extend the same pattern with their own review gates.
+Use `.harness/state_machine.md` for definitions, transition rules, phase trimming, blocking rules, and profile selection guidance. Use `.harness/lifecycle.md` for the phase-internal `phase_state` loop.
 
 ## Run Structure
 
@@ -50,6 +52,34 @@ Expected artifacts come from `templates/run/` and typically include:
 - `verification_report.md`
 - `review_report.md`
 - `retrospective.md`
+- `requirements/`
+- `prototype/`
+- `tech_design/`
+- `development/`
+- `integration/`
+- `verification/`
+- `delivery/`
+
+`state.json` should track:
+
+- `project_phase`
+- `phase_state`
+- `current_role`
+- `current_task_id`
+- `active_phase_profile`
+- `last_gate`
+- `last_verdict`
+- `retry_count`
+- `blocked`
+- `block_reason`
+
+## Docs-First Gate
+
+- Nontrivial work must create and maintain a run directory before implementation starts.
+- `objective.md`, `requirement_brief.md`, `acceptance_criteria.md`, and `plan.json` are execution-blocking artifacts.
+- A run may not move into execution-ready `phase_state` values such as `EXECUTION`, `SELF_VERIFICATION`, `REVIEW`, `FIX_ITERATION`, `READY_GATE`, or `DONE` until the docs-first gate passes.
+- The docs-first gate is evaluated from the required run docs and the approved plan, not from cached booleans in `state.json`.
+- `scripts/check_docs_first.py` is the direct gate checker, and `scripts/reset_coordination.py` must refuse phase transitions that violate the gate.
 
 ## Verification
 
@@ -76,4 +106,3 @@ Expected artifacts come from `templates/run/` and typically include:
 - `.harness/memory/` stores stable, reusable project knowledge in real projects.
 - This template repository stores only templates, field descriptions, and clearly marked examples.
 - Do not store transient commands, temporary paths, environment snapshots, or one-off execution logs in memory files.
-

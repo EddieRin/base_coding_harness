@@ -1,0 +1,89 @@
+profile: backend_feature
+display_name: Backend feature flow
+applies_to: Services, APIs, backend jobs, storage features, and other non-UI features that still require design, integration, and delivery.
+phase_list:
+  - REQUIREMENTS
+  - TECH_DESIGN
+  - DEVELOPMENT
+  - INTEGRATION
+  - VERIFICATION
+  - DELIVERY
+  - RETROSPECTIVE
+  - ARCHIVE
+stages:
+  - project_phase: REQUIREMENTS
+    required_outputs:
+      - objective.md
+      - requirement_brief.md
+      - acceptance_criteria.md
+      - plan.json
+    ready_gate: REQUIREMENTS_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Functional scope, operational constraints, and downstream consumers are clear.
+  - project_phase: TECH_DESIGN
+    required_outputs:
+      - tech_design/
+      - decision_log.md
+      - plan.json
+    ready_gate: TECH_DESIGN_READY_GATE
+    skip_conditions:
+      - Skip only when the change is small enough that implementation detail fits directly into the run plan.
+    pass_criteria:
+      - Interfaces, migrations, data behavior, and failure handling are documented.
+  - project_phase: DEVELOPMENT
+    required_outputs:
+      - development/
+      - task_queue.json
+    ready_gate: DEVELOPMENT_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - The implementation is complete enough for shared-environment integration.
+  - project_phase: INTEGRATION
+    required_outputs:
+      - integration/
+      - decision_log.md
+    ready_gate: INTEGRATION_READY_GATE
+    skip_conditions:
+      - Skip only when no service boundaries, contracts, or environment coordination are affected.
+    pass_criteria:
+      - Cross-service, storage, or job-scheduling interactions behave as designed.
+  - project_phase: VERIFICATION
+    required_outputs:
+      - verification/
+      - verification_report.md
+      - review_report.md
+    ready_gate: VERIFICATION_READY_GATE
+    skip_conditions:
+      - Never skipped inside this profile.
+    pass_criteria:
+      - Required checks, targeted verification, and review findings are complete.
+  - project_phase: DELIVERY
+    required_outputs:
+      - delivery/
+      - review_report.md
+    ready_gate: DELIVERY_READY_GATE
+    skip_conditions:
+      - Skip only when there is no release note, rollout note, or handoff artifact to produce.
+    pass_criteria:
+      - Downstream operators or consumers have the information needed to adopt the change.
+  - project_phase: RETROSPECTIVE
+    required_outputs:
+      - retrospective.md
+    ready_gate: null
+    skip_conditions:
+      - Skip only when no reusable backend-specific lesson emerged.
+    pass_criteria:
+      - Reusable implementation or operational lessons are captured.
+  - project_phase: ARCHIVE
+    required_outputs:
+      - state.json
+      - plan.json
+      - verification_report.md
+    ready_gate: null
+    skip_conditions:
+      - Never skipped; this is the terminal phase.
+    pass_criteria:
+      - The run is ready for archival closeout.

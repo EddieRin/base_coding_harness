@@ -1,0 +1,70 @@
+{
+  "phase_profile": "default",
+  "current_project_phase": "ARCHIVE",
+  "tasks": [
+    {
+      "id": "requirements-bootstrap-request",
+      "title": "Capture bootstrap requirements and approve the run plan",
+      "project_phase": "REQUIREMENTS",
+      "phase_state": "READY_GATE",
+      "ready_gate": "REQUIREMENTS_READY_GATE",
+      "owner_role": "planner",
+      "status": "done",
+      "depends_on": [],
+      "required_outputs": [
+        "objective.md",
+        "requirement_brief.md",
+        "acceptance_criteria.md",
+        "plan.json"
+      ]
+    },
+    {
+      "id": "tech-design-bootstrap-selection",
+      "title": "Document bootstrap profile, adapters, merge mode, and verification approach",
+      "project_phase": "TECH_DESIGN",
+      "phase_state": "DONE",
+      "ready_gate": "TECH_DESIGN_READY_GATE",
+      "owner_role": "planner",
+      "status": "done",
+      "depends_on": [],
+      "required_outputs": [
+        "tech_design/bootstrap_strategy.md",
+        "decision_log.md",
+        "plan.json"
+      ]
+    },
+    {
+      "id": "development-run-bootstrap",
+      "title": "Run dry-run and real bootstrap into /root/chatbot_demo",
+      "project_phase": "DEVELOPMENT",
+      "phase_state": "DONE",
+      "ready_gate": "DEVELOPMENT_READY_GATE",
+      "owner_role": "bootstrapper",
+      "status": "done",
+      "depends_on": [
+        "tech-design-bootstrap-selection"
+      ],
+      "required_outputs": [
+        "development/bootstrap_execution.md",
+        "state.json",
+        "task_queue.json"
+      ]
+    },
+    {
+      "id": "verification-bootstrap-target",
+      "title": "Verify the bootstrapped target and record results",
+      "project_phase": "VERIFICATION",
+      "phase_state": "DONE",
+      "ready_gate": "VERIFICATION_READY_GATE",
+      "owner_role": "reviewer",
+      "status": "done",
+      "depends_on": [
+        "development-run-bootstrap"
+      ],
+      "required_outputs": [
+        "verification_report.md",
+        "review_report.md"
+      ]
+    }
+  ]
+}
